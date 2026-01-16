@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Xtrema | Profile</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="nav-brand">
+            <img src="assets/xtrema-logo.png" onerror="this.style.display='none'" class="nav-logo-img">
+            <span>Xtrema</span>
+        </div>
+        <div class="nav-links">
+            <a href="upload.html">Home</a>
+            <a href="profile.html" style="color: var(--primary-green);">Profile</a>
+            <a href="points.html">Points</a>
+            <a href="#">Learn more</a>
+        </div>
+    </nav>
+
+    <div class="profile-container">
+        <div class="avatar-circle">
+            <i class="fas fa-user"></i>
+        </div>
+
+        <h2 style="color: var(--primary-green); margin-bottom: 20px;">Profile Details</h2>
+
+        <div style="text-align: left; margin-bottom: 20px;">
+            <p class="profile-detail"><strong>Name</strong></p>
+            <p class="profile-name" id="profile-name">User</p>
+
+            <p class="profile-detail" style="margin-top: 15px;"><strong>Email id:</strong></p>
+            <p style="font-weight: 500;" id="profile-email">example@gmail.com</p>
+        </div>
+
+        <div class="stat-box">
+            <p class="stat-label">Waste Contribution</p>
+            <p class="stat-value" id="profile-waste">50 kgs</p>
+
+            <p class="stat-label">Points</p>
+            <p class="stat-value" style="color: orange;" id="profile-points">1000</p>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Load profile data when page loads
+        console.log("Profile page loaded. Loading user data...");
+
+        const userEmail = localStorage.getItem("user_email");
+        const userName = localStorage.getItem("user_name");
+        const points = localStorage.getItem("points") || 0;
+
+        console.log("User Email:", userEmail);
+        console.log("User Name:", userName);
+        console.log("Points:", points);
+
+        // Set email
+        if (userEmail) {
+            document.getElementById("profile-email").innerText = userEmail;
+        }
+
+        // Set name
+        if (userName) {
+            document.getElementById("profile-name").innerText = userName;
+        } else if (userEmail) {
+            // Fallback: extract from email
+            document.getElementById("profile-name").innerText = userEmail.split("@")[0];
+        }
+
+        // Set points
+        document.getElementById("profile-points").innerText = points + " pts";
+
+        // Calculate and set waste contribution from pickups
+        const pickups = JSON.parse(localStorage.getItem("pickups")) || [];
+        let totalWaste = 0;
+
+        pickups.forEach(pickup => {
+            totalWaste += (pickup.total_kg || 0);
+        });
+
+        document.getElementById("profile-waste").innerText = totalWaste.toFixed(1) + " kgs";
+    </script>
+</body>
+
+</html>
+</script>

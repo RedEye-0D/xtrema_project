@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Xtrema | Upload</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="nav-brand">
+            <img src="assets/xtrema-logo.png" onerror="this.style.display='none'" class="nav-logo-img" alt="Xtrema">
+            <span>Xtrema</span>
+        </div>
+        <div class="nav-links">
+            <a href="upload.html">Home</a>
+            <a href="profile.html">Profile</a>
+            <a href="points.html">Points</a>
+            <a href="#">Learn more</a>
+        </div>
+        <div class="nav-profile-circle" onclick="goTo('profile.html')">
+            <i class="fas fa-user"></i>
+        </div>
+    </nav>
+
+    <div class="upload-wrapper">
+        <div class="upload-cards-container">
+            <div class="upload-card" id="uploadCard">
+                <i class="fas fa-folder folder-icon"></i>
+                <p>Choose images from your files,<br>or drag and drop here</p>
+                <input type="file" id="fileIn" multiple accept="image/*" style="display:none">
+            </div>
+
+            <div class="upload-card google-drive-card">
+                <i class="fab fa-google-drive google-drive-icon"></i>
+                <p>Import images from google drive</p>
+            </div>
+        </div>
+
+        <button class="btn-green btn-generate" id="generateBtn">Generate Report</button>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Initialize event listeners after main.js loads
+        console.log("Initializing event listeners...");
+
+        // Setup file input change event
+        const fileInput = document.getElementById('fileIn');
+        if (fileInput) {
+            fileInput.addEventListener('change', function(e) {
+                console.log("File input change event fired");
+                handleFileUpload(this.files);
+            });
+            console.log("File input listener attached");
+        }
+
+        // Setup upload card click event
+        const uploadCard = document.getElementById('uploadCard');
+        if (uploadCard) {
+            uploadCard.addEventListener('click', function() {
+                document.getElementById('fileIn').click();
+            });
+
+            // Drag and drop support
+            uploadCard.addEventListener('dragover', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                this.style.backgroundColor = '#e8f5e9';
+                this.style.borderColor = '#4caf50';
+            });
+
+            uploadCard.addEventListener('dragleave', function(e) {
+                e.preventDefault();
+                this.style.backgroundColor = '';
+                this.style.borderColor = '';
+            });
+
+            uploadCard.addEventListener('drop', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                this.style.backgroundColor = '';
+                this.style.borderColor = '';
+
+                if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+                    handleFileUpload(e.dataTransfer.files);
+                }
+            });
+            console.log("Upload card listeners attached");
+        }
+
+        // Setup generate report button
+        const generateBtn = document.getElementById('generateBtn');
+        if (generateBtn) {
+            generateBtn.addEventListener('click', function() {
+                console.log("Generate Report button clicked");
+                generateReport();
+            });
+            console.log("Generate button listener attached");
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Xtrema | Login</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="login-container">
+        <div class="logo-section">
+            <img src="assets/xtrema-logo.png" alt="Xtrema Logo" class="xtrema-logo">
+        </div>
+
+        <div class="input-group">
+            <input type="email" id="email" placeholder="Email Address">
+            <input type="password" id="password" placeholder="Password">
+        </div>
+
+        <button class="btn-green" onclick="loginUser()">Log in</button>
+
+        <div class="or-divider">or</div>
+
+        <button class="social-btn">
+            <i class="fab fa-google"></i> Sign in with Google
+        </button>
+
+        <button class="social-btn">
+            <i class="fab fa-facebook"></i> Sign in with Facebook
+        </button>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Setup login button
+        console.log("Setting up login form...");
+
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log("DOM Ready - loginUser function available:", typeof loginUser);
+        });
+    </script>
+</body>
+
+</html>
+.catch(err => { console.error("Login error:", err); alert("Login error: " + err); }); };
+</script>
+</body>
+
+</html>
